@@ -151,6 +151,16 @@ ${CITY.water ? '' : SEA}  float sA = mix(.012, .060, open) * (.62 + .75 * gust) 
   body *= 1. - .35 * edge;
   vec2 sh2 = uSun.xz / max(length(uSun.xz), .1);
   float sh = shadow(vP, vec3(0., 1., 0.)) * cloudSh(p);
+  // animated dual-layer procedural water caustics in sunlit shallow/clear water
+  float cDist = 1. - smoothstep(140., 520., d);
+  if (cDist > .01 && uSun.y > .02) {
+    float c1 = ns(p * .26 + gw * 1.6 + t * vec2(.032, .021)).r;
+    float c2 = ns(p * .34 - gw * 1.3 - t * vec2(.024, .036)).g;
+    float caust = pow(clamp(1. - abs(c1 - c2) * 3.2, 0., 1.), 3.5);
+    body += vec3(.085, .135, .115) * caust * sh * smoothstep(.02, .25, uSun.y) * cDist * (park ? 1.35 : .85) * (.45 + .55 * edge);
+  }
+  // subtle shoreline foam where ripples meet embankments
+  foam = clamp(foam + smoothstep(.42, .88, edge) * smoothstep(.48, .78, ns(p * .58 - t * .035).a) * .22 * (1. - .6 * uNight), 0., .85);
   // a wave is lit from the sun's side, and its trough is darker than its crest
   body *= clamp(1. - dot(gw, sh2) * 4.2 * (1.12 - uSun.y) - dot(gw + (g - gw) * .12, vh) * 1.1, .30, 2.);
   body = mix(body, vec3(.12, .12, .07), scum * .8);

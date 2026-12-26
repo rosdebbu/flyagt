@@ -77,9 +77,11 @@ vec3 foliage(vec3 P, vec3 N, vec4 L, float code, float tone, float dry, int sl, 
   vec3 c = lit(a, N, P, rough, 0., mix(.045, .03, wood), ao);
   float back = max(dot(-N, uSun), 0.), fw = max(dot(-V, uSun), 0.);
   fw *= fw;
-  float k = back * .55 + fw * fw * .85;
+  float k = back * .72 + fw * fw * 1.15;
   if (k > .02 && wood < .9) c += thr * uSunCol * gVis * shade1(P) * cloudSh(P.xz) * k * (1. - wood);
-  c += thr * uSkyCol * (1. - wood) * .16 * ao;
+  // subtle grazing sky-Fresnel rim on sun-warmed foliage canopies
+  float rim = pow(1. - max(dot(N, V), 0.), 3.) * (1. - wood) * ao;
+  c += thr * uSkyCol * (1. - wood) * (.18 * ao + .14 * rim);
   // inside and under a crown the light has bounced from leaf to leaf: green, and never quite dark
   c += (a + thr * .5 * (1. - wood)) * (uSunCol * max(uSun.y, 0.) + uSkyCol) * mix(vec3(.80, 1., .50) * .062, vec3(1., .94, .74) * .17, wood) * (1.15 - ao);
   // street lamps: warm light from below, strongest around the lantern height

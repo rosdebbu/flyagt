@@ -166,10 +166,14 @@ void main() {
     al *= 1. - smoothstep(130., 420., d);
   else
     al *= mix(.94, .55, smoothstep(1500., 6000., d));
+  float rNear = 1. - smoothstep(45., 180., d);
+  vec4 rn = ns(vP.xz * .09), rm = ns(vP.xz * .85);
+  float rRo = clamp(mix(.86, .52, smoothstep(.38, .72, rn.g)) - .26 * uWet, .18, .92);
+  vec3 rN = normalize(vec3((rm.r - .5) * .07 * rNear, 1., (rm.g - .5) * .07 * rNear));
   vec3 c = vK.x > 7.5 ? lit(vec3(.13, .115, .10) + .25 * pulse(vR.y / .7, 0., .35, fwidth(vR.y) / .7) *
                                                        step(abs(vR.x), 1.3) * (1. - smoothstep(60., 160., d)),
                             vec3(0., 1., 0.), vP, .9, 0., .03, .9)
-                      : lit(a, vec3(0., 1., 0.), vP, .82, 0., .04, .9);
+                      : lit(a, rN, vP, rRo, 0., .04, .9);
   gl_FragColor = vec4(c * al + (vK.x > 7.5 ? vec3(0.) : em), al);
 }
 `;

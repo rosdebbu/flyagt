@@ -54,7 +54,7 @@ void main() {
   if (dot(N, uCam - vP) < 0.) N = -N;
   int m = int(vM + .5);
   vec3 a = vC, e = vec3(0.);
-  float ro = .8, me = 0., f0 = .04, ao = mix(.62, 1., smoothstep(0., 10., vP.y));
+  float ro = .8, me = 0., f0 = .04, ao = mix(.62, 1., smoothstep(0., 10., vP.y)) * mix(.54, 1., smoothstep(0., 3.2, vP.y));
   vec4 n = ns(vec2(vP.x + vP.z, vP.y) * .05), g = ns(vec2(vP.x - vP.z, vP.y) * .45);
   vec2 fw = vec2(length(vec2(dFdx(vW.x), dFdy(vW.x))), length(vec2(dFdx(vW.y), dFdy(vW.y)))) + 1e-4;
   float nr = 1. - smoothstep(90., 320., d);
@@ -68,10 +68,13 @@ void main() {
     warm = uNight * .9;
   } else if (m == 3) {
     a *= (.84 + .22 * n.r) * (1. - .22 * smoothstep(.55, .75, g.g));
+    N = normalize(N + (g.rgb - .5) * .11 * nr);
+    ro = clamp(.66 * (.82 + .36 * n.b), .25, .92);
   } else if (m == 4) {
     float rib = pulse(vW.x / .42, 0., .35, fw.x / .42), row = pulse(vW.y / .55, 0., .14, fw.y / .55);
     a *= (.78 + .4 * n.r) * (1. - .30 * rib) * (1. - .22 * row);
-    ro = .32;
+    N = normalize(N + (g.rgb - .5) * .14 * nr);
+    ro = clamp(.34 * (.82 + .36 * n.b), .18, .72);
     f0 = .07;
     warm = uNight * .42;
   } else if (m == 5) {
@@ -97,6 +100,8 @@ void main() {
     a *= .8 + .3 * n.r;
   } else if (m == 9) {
     a *= (.76 + .36 * n.r) * (1. - .2 * smoothstep(.55, .8, g.r));
+    N = normalize(N + (g.rgb - .5) * .16 * nr);
+    ro = clamp(.82 * (.82 + .36 * n.b), .35, .96);
   } else if (m == 10) {
     ro = .4;
     warm = uNight * 2.2;
@@ -145,6 +150,8 @@ void main() {
       a = mix(vec3(.42), a, .4);
   }
   vec3 c = lit(a, N, vP, ro, me, f0, ao);
+  float rimF = pow(1. - max(dot(N, normalize(uCam - vP)), 0.), 4.) * (1. - ro * .7) * ao;
+  c += uSkyCol * rimF * .14 * (1. - .6 * uNight);
   c += a * wc * warm * (.35 + .65 * smoothstep(-.6, .6, -N.y + .5)) * (.55 + .6 * n.g);
   gl_FragColor = vec4(c + e, 1.);
 }
@@ -170,10 +177,10 @@ void main() {
   if (m == 1) {
     me = .92; ro = .30; bump = .35 * nr; warm = uNight * .9;
     a = vec3(1., .60, .16); tone = vec2(.72, 0.);
-  } else if (m == 3) dark.z = .22;
+  } else if (m == 3) { dark.z = .22; bump = .11 * nr; ro = .66; }
   else if (m == 4) {
     cell = vec2(.42, .55); hi = vec2(.35, .14); dark = vec3(.30, .22, 0.);
-    tone = vec2(.78, .4); ro = .32; f0 = .07; warm = uNight * .42;
+    tone = vec2(.78, .4); ro = .34; f0 = .07; bump = .14 * nr; warm = uNight * .42;
   } else if (m == 5) {
     cell = vec2(1.1, 1.7); hi = vec2(.12, .16); dark = vec3(.28, .28, 0.);
     tone = vec2(.82, .32); ro = .45; f0 = .06;
@@ -182,7 +189,7 @@ void main() {
   } else if (m == 7) {
     tone = vec2(.8, .3); ro = .42; f0 = .18;
   } else if (m == 9) {
-    tone = vec2(.76, .36); dark.z = .2;
+    tone = vec2(.76, .36); dark.z = .2; bump = .16 * nr;
   } else if (m == 10) {
     tone = vec2(1., 0.); ro = .4; warm = uNight * 2.2;
   } else if (m == 2) {
@@ -200,7 +207,8 @@ void main() {
   float r = h21(i + floor(N.xz * 3.) * 7.);
   if (m == 5) a = mix(a, r < .22 ? vec3(.24, .42, .33) : r < .40 ? vec3(.50, .22, .16) : r < .52 ? vec3(.56, .42, .16) : vec3(.62, .60, .54), .32 * nr + .10);
   N = normalize(N + (g.rgb - .5) * bump);
-  float ao = mix(.62, 1., smoothstep(0., 10., vP.y)), pane = 0.;
+  ro = clamp(ro * (.82 + .36 * n.b), .08, .96);
+  float ao = mix(.62, 1., smoothstep(0., 10., vP.y)) * mix(.54, 1., smoothstep(0., 3.2, vP.y)), pane = 0.;
   vec3 e = vec3(0.);
   if (win) {
     vec2 j = h22(i + floor(vP.xz * .02)) - .5;
@@ -224,6 +232,8 @@ void main() {
     warm = uNight * mix(.10, .025, smoothstep(25., 60., vP.y)) * (1. - pane);
   }
   vec3 o = lit(a, N, vP, ro, me, f0, ao) + e;
+  float rimF = pow(1. - max(dot(N, V), 0.), 4.) * (1. - ro * .7) * ao;
+  o += uSkyCol * rimF * .14 * (1. - .6 * uNight);
   o += a * vec3(1., .70, .34) * warm * (win ? 1. : (.35 + .65 * smoothstep(-.6, .6, .5 - N.y)) * (.55 + .6 * n.g));
   gl_FragColor = vec4(o, 1.);
 }
