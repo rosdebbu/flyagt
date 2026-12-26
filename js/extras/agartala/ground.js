@@ -1,0 +1,11 @@
+// Ground plots cleared for Agartala's hand-crafted 3D hero landmarks.
+// Workers read this too: numbers only, no three.js, nothing from the page.
+// Each plot is [west, south, east, north] in metres from origin [325500, 2636500].
+const PLOTS = [
+  [-455, 748, -325, 815], // Ujjayanta Palace main footprint
+  [-586, 566, -554, 596], // Jagannath Bari compound
+  [-50, 2712, 6, 2754],   // Kunjaban Palace
+  [92, 3282, 178, 3324],  // New Capital Complex Assembly hall
+];
+
+export const cleared = (x, y) => PLOTS.some(([w, s, e, n]) => x > w && x < e && y > s && y < n);
