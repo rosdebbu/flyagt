@@ -21,6 +21,7 @@
   <div class="hud-top-row">
     <h1 data-city="name">Agartala</h1>
     <span id="liveBadge" class="live-pill" hidden><i class="live-dot"></i><span id="liveText">Live</span></span>
+    <span id="teleBadge" class="live-pill tele-pill" aria-label="Flight telemetry"><span id="teleText">ALT --m · -- FPS</span></span>
   </div>
   <p id="where"><span id="whereName"></span> <span id="whereTh" lang="bn"></span></p>
   <p id="fact"></p>
@@ -36,6 +37,7 @@
   <div id="bar">
     <button id="fly" type="button">Fly the auto</button>
     <button id="tour" type="button">Take the tour</button>
+    <button id="streetView" type="button" title="Drop to clear street-level view">Street</button>
     <div id="day" role="group" aria-label="Time of day">
       <label id="clock" for="time"><output id="hm" for="time">17:30</output></label>
       <input id="time" type="range" min="0" max="24" step="0.05" value="17.5" aria-label="Time of day">
@@ -50,6 +52,7 @@
       <button id="liveSky" type="button" aria-pressed="false" title="Sync real-time Agartala weather & clock">Live</button>
     </div>
     <div id="look" role="group" aria-label="Picture and sound">
+      <button id="qual" type="button" aria-pressed="false" title="Toggle Smooth 60fps vs High detail">Smooth</button>
       <button id="film" type="button" aria-pressed="false">Film look</button>
       <button id="snd" type="button" aria-pressed="false">Sound</button>
       <button id="lab" type="button" aria-pressed="true">Names</button>

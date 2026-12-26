@@ -670,6 +670,11 @@ dialog :focus-visible {
   background: #34d399;
   box-shadow: 0 0 8px #34d399;
 }
+.tele-pill {
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.02em;
+}
 #find {
   background: rgba(12, 16, 24, 0.76);
   border: 1px solid rgba(255, 255, 255, 0.16);

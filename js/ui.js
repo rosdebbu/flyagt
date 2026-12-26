@@ -126,7 +126,40 @@ export function ui(C) {
     b.click();
   });
 
-  // ---- film look, sound, names, nothing at all ----
+  // ---- film look, smooth/high quality, street view, sound, names, nothing at all ----
+  let smooth = coarse;
+  const applyQual = () => {
+    if (smooth) {
+      Object.assign(E.Q, { scale: 0.78, trees: 650, near: 1200, mid: 3000, load: 3400, taa: false, tier: 0 });
+    } else {
+      Object.assign(E.Q, { scale: 1.0, trees: 1800, near: 2500, mid: 6000, load: 7000, taa: !coarse, tier: 1 });
+    }
+    E.resize(innerWidth, innerHeight);
+    if ($('qual')) {
+      $('qual').setAttribute('aria-pressed', String(smooth));
+      $('qual').textContent = smooth ? 'Smooth' : 'High';
+    }
+  };
+  if ($('qual')) {
+    $('qual').setAttribute('aria-pressed', String(smooth));
+    $('qual').textContent = smooth ? 'Smooth' : 'High';
+    $('qual').onclick = () => {
+      smooth = !smooth;
+      applyQual();
+      hint(smooth ? 'Smooth mode: tuned for maximum FPS & low latency.' : 'High detail mode: extended skyline & tree draw distance.', 3);
+    };
+  }
+  if ($('streetView')) {
+    $('streetView').onclick = () => {
+      if (bird.flying?.()) bird.leave?.();
+      const target = cur || SPOTS[0];
+      if (!target) return;
+      mark(target);
+      say(target[1], target[2], target[10]);
+      C.fly({ x: target[3], z: -target[4], y: 12, d: 88, yaw: target[7] * R, pit: 11 * R }, 1.6);
+      hint(`Street-level close-up: ${target[1]}`, 3);
+    };
+  }
   let film = lens?.current !== 'clean';
   if (lens?.preset)
     $('film').onclick = () => {
@@ -634,8 +667,26 @@ export function ui(C) {
         9,
       );
   };
+  let teleAcc = 0,
+    teleFrames = 0,
+    lastCamX = 0,
+    lastCamZ = 0;
   const step = (dt) => {
     const now = performance.now();
+    // Live telemetry HUD (throttled to 4x/sec for zero DOM overhead)
+    teleAcc += dt;
+    teleFrames++;
+    if (teleAcc >= 0.25 && $('teleText')) {
+      const fps = Math.round(teleFrames / teleAcc);
+      const pos = E.camera.position;
+      const alt = Math.max(0, Math.round(pos.y));
+      const spd = Math.round((Math.hypot(pos.x - lastCamX, pos.z - lastCamZ) / teleAcc) * 3.6);
+      lastCamX = pos.x;
+      lastCamZ = pos.z;
+      $('teleText').textContent = spd > 3 ? `ALT ${alt}m · ${spd} km/h · ${fps} FPS` : `ALT ${alt}m · ${fps} FPS`;
+      teleAcc = 0;
+      teleFrames = 0;
+    }
     if (hourAnim) {
       const a = hourAnim;
       a.t += dt / a.T;

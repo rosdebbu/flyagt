@@ -94,6 +94,11 @@ export const CITY = {
   ],
   // Maharaja Bir Bikram (MBB) Airport runway approach
   runway: { at: [-4646, 6330], heading: 162 },
+  // Animated boats gliding along the Haora River
+  boats: [
+    ['long', 10, 4.5, 0.35],
+    ['ferry', 4, 2.2, 0],
+  ],
 
   // ---- Agartala landmarks: id, name, Bengali name, east, north, look-at height, distance, turn, tilt, best hour, fact, label height ----
   spots: [

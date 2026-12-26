@@ -1,0 +1,51 @@
+# New Capital Complex — Tripura Legislative Assembly & State Secretariat, Agartala
+_m_sand  = "assembly_sandstone"
+_m_cream = "assembly_cream"
+_m_glass = "curtain_glass"
+_m_dome  = "civic_dome"
+_m_gold  = "civic_gold"
+
+# 1. Grand civic plaza & stepped podium
+plaza = box(84, 42, 1.5, z0=0)
+  | bevel("top_rim", 0.2, segs=2)
+  | mat(_m_cream, color=(0.88, 0.85, 0.78), roughness=0.72)
+
+# 2. Main Secretariat & Legislative wing with modern recessed colonnade bays
+_bay = box(3.6, 2.2, 9.6)
+_front_bays = [(x, -15.0, 7.2) for x in [-30, -24, -18, -12, 12, 18, 24, 30]]
+_back_bays  = [(x, 15.0, 7.2) for x in [-30, -24, -18, -12, 0, 12, 18, 24, 30]]
+
+main_block = box(76, 30, 13.5, z0=1.5)
+  | cut(_bay, at=_front_bays)
+  | cut(_bay, at=_back_bays)
+  | mat(_m_sand, color=(0.90, 0.85, 0.76), roughness=0.55)
+
+# Curtain glass facade behind the colonnade & central atrium
+curtain_glass = box(72, 27.6, 11.4, z0=2.4)
+  | mat(_m_glass, color=(0.20, 0.34, 0.46), metallic=0.25, roughness=0.16)
+
+# 3. Projecting ceremonial portico & colonnade
+portico_roof = box(26, 9, 1.4, at=(0, -18.5, 14.2))
+  | mat(_m_cream, color=(0.93, 0.90, 0.84), roughness=0.52)
+
+_pillar = cyl(0.52, 12.2, segs=12, z0=1.5)
+  | mat(_m_cream, color=(0.94, 0.91, 0.85), roughness=0.48)
+
+pillars = inst(_pillar, at=[(-10, -21.5, 0), (-5, -21.5, 0), (5, -21.5, 0), (10, -21.5, 0)])
+
+# 4. Rooftop parapet & central ceremonial Legislative Assembly dome
+parapet = box(78, 32, 1.3, z0=15.0)
+  | mat(_m_cream, color=(0.92, 0.89, 0.82), roughness=0.55)
+
+drum = cyl(10.6, 3.0, segs=20, z0=16.3)
+  | mat(_m_sand, color=(0.91, 0.86, 0.77), roughness=0.52)
+
+dome = revolve([
+  (0.0, 19.2), (10.2, 19.2), (10.4, 21.4), (9.2, 24.0), (6.8, 26.4), (3.4, 28.0), (0.0, 28.8)
+], segs=24)
+  | mat(_m_dome, color=(0.95, 0.92, 0.86), roughness=0.38)
+
+spire = union([
+  sphere(0.65, segs=12, at=(0, 0, 29.1)),
+  cyl(0.18, 2.8, segs=10, z0=29.5),
+]) | mat(_m_gold, color=(0.88, 0.70, 0.22), metallic=0.92, roughness=0.22)
