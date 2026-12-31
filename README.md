@@ -14,7 +14,7 @@
 
 Real building footprints and satellite-measured heights across a **10 × 10 km** map of **Agartala, Tripura, India** (`23.8315° N, 91.2868° E`) — powered by Three.js, Web Workers, 16 custom GLSL shaders, **Sculta** watertight 3D landmarks, and real-time **Open-Meteo** weather.
 
-[Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](#controls) · [Architecture](#architecture) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](docs/CONTROLS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data Sources](docs/DATA_SOURCES.md) · [Deploy](docs/DEPLOYMENT.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
