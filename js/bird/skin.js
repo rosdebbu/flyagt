@@ -10,11 +10,6 @@ function paint(g) {
   g.fillStyle = '#000';
   g.fillRect(0, 0, N, N);
   g.fillStyle = '#fff';
-  g.save();
-  g.scale(512 / 149.7, 512 / 126.5);
-  g.translate(6.5, -18);
-  g.fill(new Path2D(MARK));
-  g.restore();
   g.textAlign = 'center';
   g.textBaseline = 'alphabetic';
   const say = (t, x, y, w, h, font, k = 1) => {
@@ -28,6 +23,7 @@ function paint(g) {
     g.restore();
   };
   const F = '"Noto Sans Bengali", Inter, Kanit, sans-serif';
+  say('AGT', 256, 330, 440, 0, `700 220px ${F}`);
   say('TR 01 AG', 768, 142, 440, 0, `600 132px ${F}`);
   say('আগরতলা · ত্রিপুরা', 768, 226, 400, 0, `500 54px ${F}`);
   say('আগরতলা ফ্লাইং অটো', 512, 704, 960, 0, `600 120px ${F}`, 1.08);
