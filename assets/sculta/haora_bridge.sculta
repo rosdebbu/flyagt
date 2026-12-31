@@ -1,0 +1,48 @@
+# Haora River Bridge — Agartala, Tripura (Sculta 3D Landmark)
+# Steel bowstring arch bridge spanning the Haora River near Battala
+
+_m_conc  = "bridge_concrete"
+_m_deck  = "bridge_asphalt"
+_m_steel = "bridge_steel"
+_m_rail  = "bridge_rail"
+_m_lamp  = "bridge_lamp"
+
+# 1. Twin concrete river abutments & piers
+piers = union([
+  box(7.0, 20.0, 9.0, at=(-48, 0, 2.0)),
+  box(7.0, 20.0, 9.0, at=(48, 0, 2.0)),
+  box(5.0, 18.0, 7.5, at=(-22, 0, 1.5)),
+  box(5.0, 18.0, 7.5, at=(22, 0, 1.5)),
+]) | mat(_m_conc, color=(0.76, 0.74, 0.70), roughness=0.80)
+
+# 2. Main roadway deck spanning east-west (110 m long, 16 m wide)
+deck = box(112, 16, 1.4, z0=5.8)
+  | mat(_m_deck, color=(0.24, 0.25, 0.27), roughness=0.78)
+
+# Raised concrete side kerbs / parapets
+kerbs = union([
+  box(112, 1.1, 1.0, at=(0, -7.6, 7.6)),
+  box(112, 1.1, 1.0, at=(0, 7.6, 7.6)),
+]) | mat(_m_conc, color=(0.84, 0.82, 0.78), roughness=0.72)
+
+# 3. Twin parabolic steel arches rising over the river span
+_arch_pts = [(x, 0, 7.0 + 13.5 * (1.0 - (x / 46.0) * (x / 46.0))) for x in [-46, -38, -30, -22, -14, -6, 0, 6, 14, 22, 30, 38, 46]]
+arch_south = tube(_arch_pts, r=0.85) | move(0, -7.4, 0) | mat(_m_steel, color=(0.82, 0.85, 0.88), metallic=0.65, roughness=0.35)
+arch_north = tube(_arch_pts, r=0.85) | move(0, 7.4, 0)  | mat(_m_steel, color=(0.82, 0.85, 0.88), metallic=0.65, roughness=0.35)
+
+# 4. Overhead cross-bracing struts connecting the twin arches
+_brace = box(0.75, 15.2, 0.65) | mat(_m_steel, color=(0.78, 0.82, 0.86), metallic=0.65, roughness=0.38)
+_brace_pts = [(x, 0, 7.0 + 13.5 * (1.0 - (x / 46.0) * (x / 46.0))) for x in [-26, -16, -6, 6, 16, 26]]
+braces = inst(_brace, at=_brace_pts)
+
+# 5. Vertical suspender cables hanging deck from arches
+_cables_s = [cyl(0.14, 13.5 * (1.0 - (x / 46.0) * (x / 46.0)), segs=6, at=(x, -7.4, 7.0 + 0.5 * 13.5 * (1.0 - (x / 46.0) * (x / 46.0)))) for x in [-36, -28, -20, -12, -4, 4, 12, 20, 28, 36]]
+_cables_n = [cyl(0.14, 13.5 * (1.0 - (x / 46.0) * (x / 46.0)), segs=6, at=(x, 7.4, 7.0 + 0.5 * 13.5 * (1.0 - (x / 46.0) * (x / 46.0)))) for x in [-36, -28, -20, -12, -4, 4, 12, 20, 28, 36]]
+hangers = union(_cables_s + _cables_n) | mat(_m_rail, color=(0.68, 0.72, 0.76), metallic=0.75, roughness=0.32)
+
+# 6. Decorative bridge lamps along both sides
+_lamp_post = union([
+  cyl(0.16, 4.2, segs=6, z0=0),
+  sphere(0.32, segs=8, at=(0, 0, 4.35)),
+]) | mat(_m_lamp, color=(0.98, 0.90, 0.65), emissive=(0.9, 0.7, 0.3), roughness=0.25)
+lamps = inst(_lamp_post, at=[(x, y, 8.0) for x in [-40, -20, 0, 20, 40] for y in [-7.6, 7.6]])
