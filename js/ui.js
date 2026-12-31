@@ -429,7 +429,7 @@ export function ui(C) {
     else if (w === 'away') hint('');
     else if (w === 'nowhere') hint('No flat roof near enough. Come lower.', 3);
     $('land').textContent = w === 'perch' ? 'Take off' : 'Land';
-    $('fly').textContent = bird.flying() && !bird.state.auto ? 'Back to the map' : 'Fly the tuk-tuk';
+    $('fly').textContent = bird.flying() && !bird.state.auto ? 'Back to the map' : 'Fly the auto';
   });
   const tellHow = () => {
     if (told) return hint('');
