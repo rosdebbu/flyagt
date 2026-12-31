@@ -1,0 +1,39 @@
+# Swami Vivekananda Maidan (Astabal) Pavilion & Floodlights — Agartala, Tripura
+# Central civic ground grandstand & iconic corner stadium light towers
+
+_m_conc  = "stadium_concrete"
+_m_roof  = "stadium_roof"
+_m_seat  = "stadium_seats"
+_m_steel = "tower_steel"
+_m_lamp  = "floodlight_panel"
+
+# 1. Main western grandstand base & stepped seating tiers
+stand_base = box(22, 84, 3.0, at=(-58, 0, 1.5))
+  | mat(_m_conc, color=(0.80, 0.79, 0.76), roughness=0.78)
+
+tiers = union([
+  box(18, 82, 2.2, at=(-56, 0, 4.0)),
+  box(14, 82, 2.2, at=(-58, 0, 6.2)),
+  box(10, 82, 2.2, at=(-60, 0, 8.4)),
+]) | mat(_m_seat, color=(0.78, 0.24, 0.22), roughness=0.62)
+
+# 2. Cantilevered white grandstand canopy roof
+stand_roof = box(24, 88, 1.1, at=(-56, 0, 13.8))
+  | bevel("top_rim", 0.35, segs=2)
+  | mat(_m_roof, color=(0.94, 0.94, 0.92), roughness=0.42)
+
+_strut = cyl(0.32, 11.0, segs=8, z0=2.8) | mat(_m_steel, color=(0.72, 0.75, 0.78), metallic=0.60, roughness=0.38)
+struts = inst(_strut, at=[(-64, y, 0) for y in [-36, -18, 0, 18, 36]])
+
+# 3. Four corner stadium floodlight masts
+_mast = union([
+  cyl(0.85, 24.0, segs=8, z0=0),
+  box(6.8, 1.6, 3.8, at=(0, 0, 25.0)),
+]) | mat(_m_steel, color=(0.78, 0.80, 0.83), metallic=0.70, roughness=0.35)
+
+_panel = box(6.0, 0.5, 3.0, at=(0, -1.0, 25.0))
+  | mat(_m_lamp, color=(0.98, 0.96, 0.88), emissive=(0.95, 0.92, 0.8), roughness=0.20)
+
+_tower_pts = [(-52, -52, 0), (52, -52, 0), (-52, 52, 0), (52, 52, 0)]
+masts = inst(_mast, at=_tower_pts)
+panels = inst(_panel, at=_tower_pts)
