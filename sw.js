@@ -1,6 +1,6 @@
 // Lightweight Service Worker for flyagt: caches static data tiles & Sculta GLB landmarks
 // so repeat opens on tablets and phones load almost instantaneously.
-const CACHE = 'flyagt-v2';
+const CACHE = 'flyagt-v3';
 const CORE = [
   '/',
   '/index.html',
@@ -10,6 +10,7 @@ const CORE = [
   '/data/river.json',
   '/data/places.json',
   '/data/models/ujjayanta_palace.glb',
+  '/data/models/ujjayanta_gate.glb',
   '/data/models/jagannath_bari.glb',
   '/data/models/kunjaban_palace.glb',
   '/data/models/capital_complex.glb',
