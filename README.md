@@ -49,6 +49,8 @@ Flagship Agartala monuments are authored in **Sculta-Pipe** (`.sculta`), verifie
 | **New Capital Complex** (Assembly) | `[135, 3303]` | 54.6 KB | [4-view](assets/sculta/capital_complex_quad.png) |
 | **Haora River Bridge** (Steel Arch) | `[-1464, -853]` | 71.5 KB | [4-view](assets/sculta/haora_bridge_quad.png) |
 | **MBB Airport Terminal & ATC** | `[-4646, 6330]` | 38.4 KB | [4-view](assets/sculta/mbb_airport_quad.png) |
+| **Rabindra Satabarshiki Bhavan** | `[-420, 960]` | 30.4 KB | [4-view](assets/sculta/rabindra_bhavan_quad.png) |
+| **Astabal (Vivekananda) Stadium** | `[-675, 1242]` | 21.3 KB | [4-view](assets/sculta/astabal_stadium_quad.png) |
 
 ---
 
@@ -68,7 +70,7 @@ Open:
 
 ### Verify & Build
 ```bash
-npm run verify   # Syntax-check all 15 core JS/MJS modules + verify all 6 Sculta GLB landmarks
+npm run verify   # Syntax-check all 15 core JS/MJS modules + verify all 8 Sculta GLB landmarks
 npm run build    # Bundle static production site into dist/
 ```
 
