@@ -1,0 +1,33 @@
+# Heritage Park Entrance Gate — Agartala, Tripura (Sculta 3D Landmark)
+# Traditional Tripura tribal-motif arched pavilion gate at Heritage Park
+
+_m_terra = "gate_terracotta"
+_m_cream = "gate_cream"
+_m_wood  = "gate_bamboo"
+_m_gold  = "gate_gold"
+
+# 1. Twin stepped masonry piers flanking the walkway
+pier_w = box(4.5, 4.5, 8.2, at=(-7.5, 0, 4.1)) | mat(_m_terra, color=(0.78, 0.35, 0.20), roughness=0.62)
+pier_e = box(4.5, 4.5, 8.2, at=(7.5, 0, 4.1))  | mat(_m_terra, color=(0.78, 0.35, 0.20), roughness=0.62)
+
+bases = union([
+  box(5.6, 5.6, 1.2, at=(-7.5, 0, 0.6)),
+  box(5.6, 5.6, 1.2, at=(7.5, 0, 0.6)),
+]) | mat(_m_cream, color=(0.94, 0.90, 0.82), roughness=0.58)
+
+# 2. Spanning lintel beam & traditional bamboo-inspired pitched gatehouse roof
+lintel = box(20.5, 5.0, 1.6, at=(0, 0, 8.8)) | mat(_m_cream, color=(0.95, 0.91, 0.84), roughness=0.52)
+
+roof_low = box(23.5, 7.2, 1.2, at=(0, 0, 10.2))
+  | bevel("top_rim", 0.5, segs=2)
+  | mat(_m_wood, color=(0.64, 0.44, 0.24), roughness=0.66)
+
+roof_top = box(16.0, 5.0, 1.8, at=(0, 0, 11.7))
+  | bevel("top_rim", 0.7, segs=2)
+  | mat(_m_terra, color=(0.76, 0.33, 0.18), roughness=0.58)
+
+# 3. Ornamental central finial
+finial = union([
+  sphere(0.45, segs=10, at=(0, 0, 13.0)),
+  cyl(0.12, 1.8, segs=8, at=(0, 0, 14.0)),
+]) | mat(_m_gold, color=(0.88, 0.70, 0.22), metallic=0.90, roughness=0.22)
