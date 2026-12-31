@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "flyagt: Live 3D City & Flight Simulation of Agartala, Tripura"
+message: "If you use or reference this project, please cite it using these metadata."
+type: software
+authors:
+  - alias: rosdebbu
+repository-code: "https://github.com/rosdebbu/flyagt"
+license: MIT
+keywords:
+  - threejs
+  - webgl
+  - agartala
+  - tripura
+  - 3d-city
+  - sculta
+  - overture-maps
+  - flight-simulation
