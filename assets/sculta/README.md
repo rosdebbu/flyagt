@@ -5,6 +5,7 @@ All flagship hero landmarks in `flyagt` are authored in **Sculta-Pipe** (`.scult
 | Landmark | Source | Export | Coords `[east, north]` | Size |
 | --- | --- | --- | --- | --- |
 | Ujjayanta Palace | `ujjayanta_palace.sculta` | `data/models/ujjayanta_palace.glb` | `[-393, 785]` | 150.6 KB |
+| Ujjayanta Palace Royal Gate | `ujjayanta_gate.sculta` | `data/models/ujjayanta_gate.glb` | `[-393, 615]` | 32.3 KB |
 | Jagannath Bari | `jagannath_bari.sculta` | `data/models/jagannath_bari.glb` | `[-570, 581]` | 63.3 KB |
 | Kunjaban Palace | `kunjaban_palace.sculta` | `data/models/kunjaban_palace.glb` | `[-24, 2733]` | 86.6 KB |
 | New Capital Complex | `capital_complex.sculta` | `data/models/capital_complex.glb` | `[135, 3303]` | 54.6 KB |
