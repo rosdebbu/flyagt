@@ -1,30 +1,60 @@
-# flyagt — Fly Around Agartala (Tripura) in 3D
+<div align="center">
 
-A live, interactive 3D flight and living city simulation of **Agartala, Tripura, India** (`23.8315° N, 91.2868° E`) running directly in the browser with Three.js, Web Workers, and custom GLSL shaders.
+# flyagt
+
+**Fly Around Agartala, Tripura — Live 3D City & Flight Simulation in the Browser**
+
+[![Verify flyagt](https://github.com/rosdebbu/flyagt/actions/workflows/verify.yml/badge.svg)](https://github.com/rosdebbu/flyagt/actions/workflows/verify.yml)
+![Node](https://img.shields.io/badge/node-%3E%3D20.11-339933?logo=nodedotjs&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL2-000000?logo=threedotjs&logoColor=white)
+![Sculta](https://img.shields.io/badge/Sculta-0.5.1%20GLB-d9136e)
+![License](https://img.shields.io/badge/code%20license-MIT-blue)
+
+![Agartala Ujjayanta Palace 3D Hero Render](load.jpg)
+
+Real building footprints and satellite-measured heights across a **10 × 10 km** map of **Agartala, Tripura, India** (`23.8315° N, 91.2868° E`) — powered by Three.js, Web Workers, 16 custom GLSL shaders, **Sculta** watertight 3D landmarks, and real-time **Open-Meteo** weather.
+
+[Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](#controls) · [Architecture](#architecture) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
 
 ## Highlights
 
-- **Real 10 × 10 km Agartala Geospatial Dataset (`data/` — 6 MB):**
-  - **157,355** real building footprints (**129,299** with satellite-measured heights from Google Open Buildings 2.5D)
-  - **15,887** road and railway segments (`1,291 km`, including bridges and rail links)
-  - **489,446** individual trees from Meta / WRI canopy height data
-  - **380** water bodies (Haora River, Ujjayanta twin lakes, ponds)
-  - **0% cloud** Copernicus Sentinel-2 ground and roof imagery
-- **Custom 3D Agartala Landmarks (`js/extras/agartala/` — 6 Sculta `.glb` models):**
-  - **Ujjayanta Palace** (white 3-domed Mughal-European palace, colonnades, Mughal garden)
-  - **Jagannath Bari** (terracotta orange-red octagonal shikhara spires)
-  - **Kunjaban Palace** (Raj Bhavan) & **New Capital Complex**
-  - **Haora River Bridge** (steel bowstring arch bridge spanning the boat channel)
-  - **MBB Airport Terminal** (wave canopy, aerobridges, and ATC tower)
-- **Living City Simulations:**
-  - Left-hand drive road traffic, local green/yellow autos & blue e-rickshaws, motorbikes, pedestrians, birds, and **MBB Airport** airliner approaches
-  - Custom **Agartala Flying Auto** (`TR 01 AG` / `আগরতলা · ত্রিপুরা`)
-  - **Real-time Agartala weather sync** via **Open-Meteo** (click **Live** in the weather bar)
-  - **Atlas Editorial HUD** with `Inter` + `Noto Sans Bengali` typography and low-latency tablet/desktop defaults
+| Feature | Details |
+| --- | --- |
+| **Real Buildings** | **157,355** footprints (`129,299` with satellite-measured heights from **Google Open Buildings 2.5D**, `2,962` detailed polygon outlines) |
+| **Roads & Rail** | **15,887** segments (**1,291 km**), including bridges and the Agartala–Akhaura rail corridor |
+| **Urban Canopy** | **489,446** individual trees from **Meta / WRI** canopy height data |
+| **Water & River** | **380** water shapes plus the **Haora River** course with animated boats & ferries |
+| **Ground Imagery** | **0.0% cloud**, 100% coverage **Copernicus Sentinel-2** (`4096 × 4096` + `1750 × 1750`) |
+| **Packed Size** | Entire 10 × 10 km city dataset fits in **~6 MB** of compressed 8-bit PNG tables |
+| **Living Simulations** | Left-hand traffic, local green/yellow autos & blue e-rickshaws, motorbikes, pedestrians, birds, MBB Airport approaches |
+| **Live Weather** | Real-time **Open-Meteo** weather sync (click **Live** in the dock) driving sky, rain, fog, and clock |
+| **Flying Vehicle** | Custom **Agartala Flying Auto** (`TR 01 AG` / `আগরতলা · ত্রিপুরা`) |
+| **PBR Shader Pass** | Animated water caustics, shoreline foam, ground-contact AO (`0–3.2 m`), micro-normals, road roughness map, backlit canopy SSS, Fresnel rim, selective bloom & ACES filmic tone mapping |
 
-## Run Locally
+---
 
-Requires **Node.js 20.11+**:
+## Sculta 3D Landmarks
+
+Flagship Agartala monuments are authored in **Sculta-Pipe** (`.sculta`), verified strictly watertight (`WT=ok NM=0 B=0`), exported to `.glb`, and rendered natively inside `flyagt`'s `LM_VS`/`LM_FS` shader in **one draw call per landmark** with real sun shadows, night warmth, and fog.
+
+| Landmark | Coords `[east, north]` | GLB Size | Preview |
+| --- | :---: | :---: | :---: |
+| **Ujjayanta Palace** (1901) | `[-393, 785]` | 150.6 KB | [4-view](assets/sculta/ujjayanta_palace_quad.png) |
+| **Jagannath Bari Temple** | `[-570, 581]` | 63.3 KB | [4-view](assets/sculta/jagannath_bari_quad.png) |
+| **Kunjaban Palace** (Raj Bhavan) | `[-24, 2733]` | 86.6 KB | [4-view](assets/sculta/kunjaban_palace_quad.png) |
+| **New Capital Complex** (Assembly) | `[135, 3303]` | 54.6 KB | [4-view](assets/sculta/capital_complex_quad.png) |
+| **Haora River Bridge** (Steel Arch) | `[-1464, -853]` | 71.5 KB | [4-view](assets/sculta/haora_bridge_quad.png) |
+| **MBB Airport Terminal & ATC** | `[-4646, 6330]` | 38.4 KB | [4-view](assets/sculta/mbb_airport_quad.png) |
+
+---
+
+## Quick Start
+
+Requires **Node.js 20.11+**. No build step is needed for local flying:
 
 ```bash
 git clone https://github.com/rosdebbu/flyagt.git
@@ -32,48 +62,78 @@ cd flyagt
 npm start
 ```
 
-Open `http://127.0.0.1:8000/` on your computer, or `http://<your-lan-ip>:8000/` on your phone/tablet on the same Wi-Fi.
+Open:
+- **PC:** `http://127.0.0.1:8000/`
+- **Phone / Tablet (same Wi-Fi):** `http://<your-lan-ip>:8000/`
 
-### Controls
-- **`F`** — Fly the Agartala auto (`Space`/`W` boost, `S` dive, `E` land, mouse to steer, `Esc` back to map)
-- **Map mode** — `W A S D` move, `Q`/`E` rotate, `+`/`−` zoom
-- **`V`** — Street View close-up of the active landmark
-- **`O`** — Smoothly orbit the active landmark
-- **`G`** — Cycle **Smooth / Balanced / High** quality presets
-- **`H`** — Hide/show HUD, **`M`** — Toggle ambient sound
-
-### Verify
+### Verify & Build
 ```bash
-npm run verify
+npm run verify   # Syntax-check all 15 core JS/MJS modules + verify all 6 Sculta GLB landmarks
+npm run build    # Bundle static production site into dist/
 ```
 
-## Rebuild Map Data (Optional)
+---
 
-Requires **Python 3.12+**:
+## Controls
 
+| Key / Button | Action |
+| --- | --- |
+| **`F`** / *Fly the auto* | Toggle flying mode (`Space`/`W` boost, `S` dive, `E` land, mouse to steer, `Esc` back to map) |
+| **`W A S D`** / **`Q E`** / **`+ −`** | Move, rotate, and zoom in map mode |
+| **`V`** / *Street* | Drop to street-level close-up of the active landmark |
+| **`O`** / *Orbit* | Smoothly orbit around the active landmark |
+| **`G`** / *Smooth · Balanced · High* | Cycle 3-tier quality presets for tablet or desktop |
+| **`Shift + R`** | Smoothly reset camera back to Ujjayanta Palace |
+| **`Live`** | Sync Agartala's real-time weather & clock via Open-Meteo |
+| **`H`** / **`M`** | Hide/show HUD · Toggle ambient sound |
+
+---
+
+## Architecture
+
+```text
+flyagt/
+├── assets/sculta/         # Parametric .sculta sources + 4-view studio PNG renders
+├── data/                  # Packed 8-bit PNG 3D tiles, Sentinel-2 ground, river.json, models/*.glb
+├── js/
+│   ├── city.js            # Agartala config (UTM 46N, Asia/Kolkata, tour spots, auto palette, runway)
+│   ├── engine.js          # Core Three.js renderer, shadows, tile streaming & post chain
+│   ├── ui.js              # Atlas Editorial HUD, telemetry, search, Street/Orbit, hotkeys
+│   ├── bird/              # Flying Agartala Auto (TR 01 AG) & flight physics
+│   ├── extras/agartala/   # Zero-dependency GLB loader (glb.js), landmark placement & cleared plots
+│   ├── mod/               # Weather (Open-Meteo), birds, lights, ambient sound, clean/film lens
+│   ├── shade/             # 16 custom GLSL shaders (sky, water caustics, road roughness, canopy SSS)
+│   └── traffic/           # Left-hand drive road graph, vehicle AI, pedestrians & river boats
+├── pipeline/              # Python 3.12 open-data pipeline (Overture, 2.5D heights, Sentinel-2, WRI)
+├── tools/                 # LAN server, bundler, JS/GLB verifier & Sculta batch exporter
+└── .github/               # GitHub Actions CI workflow & issue templates
+```
+
+---
+
+## Rebuild Map Data or Landmarks (Optional)
+
+### Geospatial Pipeline (Python 3.12+)
 ```bash
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r pipeline/requirements.txt
 .\.venv\Scripts\python.exe pipeline/build.py
 ```
 
-## Architecture
+### Sculta 3D Landmarks
+Requires [`sculta`](https://github.com/wrong-nebula/sculta) (`npm install -g sculta-3d`):
+```powershell
+.\tools\build-sculta.ps1
+```
 
-| Folder | Role |
-| --- | --- |
-| `js/` | Core Three.js engine, Web Worker tile streaming, controls, UI |
-| `js/shade/` | 16 custom GLSL shaders (sky, water, rain, facades, roads, lighting) |
-| `js/traffic/`, `js/mod/`, `js/bird/` | Traffic AI, pedestrians, weather, birds, and flying auto |
-| `js/extras/agartala/` | Hand-modeled 3D Agartala landmarks & cleared footprints |
-| `pipeline/` | Python open-data pipeline (Overture Maps, Open Buildings 2.5D, Sentinel-2, Meta/WRI) |
-| `data/` | Packed 8-bit PNG binary 3D tiles & ground textures (`~6 MB`) |
-| `tools/` | LAN-enabled dev server, bundler, and shader checks |
+---
 
-## Licence & Credits
+## Credits & Licences
 
-Code is MIT (built on the open-source `flyaroundbkk` engine). Map and satellite data require attribution:
-- Buildings, roads, water & place names: **Overture Maps Foundation**, **© OpenStreetMap contributors** (ODbL)
-- Building heights: **Google Open Buildings 2.5D Temporal** (CC BY 4.0)
-- Ground & roof imagery: **Copernicus Sentinel-2**
-- Tree canopy heights: **Meta & World Resources Institute** (CC BY 4.0)
-- Live weather: **Open-Meteo** (CC BY 4.0)
+- **Code:** MIT License (built on the open-source [`flyaroundbkk`](https://github.com/pk-code-pk/flyaroundbkk) engine).
+- **Buildings, roads, water & place names:** Overture Maps Foundation, © OpenStreetMap contributors (**ODbL**).
+- **Building heights:** Google Open Buildings 2.5D Temporal (**CC BY 4.0**).
+- **Ground & roof imagery:** contains modified **Copernicus Sentinel-2** data.
+- **Tree canopy heights:** Meta and World Resources Institute (**CC BY 4.0**).
+- **Live weather:** [Open-Meteo](https://open-meteo.com/) (**CC BY 4.0**).
+- **Hero 3D landmarks:** Modeled with [`sculta`](https://github.com/wrong-nebula/sculta).
