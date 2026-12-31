@@ -28,6 +28,7 @@ Complete reference for keyboard, mouse, touch, and gamepad controls in **Fly Aro
 | Input | Action |
 | --- | --- |
 | **Live** | Sync real-time Agartala weather & clock via Open-Meteo |
+| **Mini-Map Radar** | Top-right radar displaying the Haora River, landmarks, and live heading |
 | `H` | Hide / show HUD |
 | `M` | Toggle ambient sound |
 | **Film look** | Toggle filmic depth-of-field / grain / halation vs. crisp clean view |
