@@ -1,0 +1,17 @@
+{
+  "name": "flyagt — Agartala in 3D",
+  "short_name": "flyagt",
+  "description": "Interactive 3D flight and living city simulation of Agartala, Tripura with real buildings, trees, custom Sculta landmarks, and live weather.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1018",
+  "theme_color": "#0c1018",
+  "icons": [
+    {
+      "src": "load.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg"
+    }
+  ]
+}
