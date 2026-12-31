@@ -35,7 +35,15 @@ Open `http://127.0.0.1:8000/` on your computer, or `http://<your-lan-ip>:8000/` 
 ### Controls
 - **`F`** — Fly the Agartala auto (`Space`/`W` boost, `S` dive, `E` land, mouse to steer, `Esc` back to map)
 - **Map mode** — `W A S D` move, `Q`/`E` rotate, `+`/`−` zoom
+- **`V`** — Street View close-up of the active landmark
+- **`O`** — Smoothly orbit the active landmark
+- **`G`** — Cycle **Smooth / Balanced / High** quality presets
 - **`H`** — Hide/show HUD, **`M`** — Toggle ambient sound
+
+### Verify
+```bash
+npm run verify
+```
 
 ## Rebuild Map Data (Optional)
 
