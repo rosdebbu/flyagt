@@ -125,5 +125,8 @@ export const CITY = {
     ['Kunjaban', 'কুঞ্জবন', -24, 2733, 160],
     ['New Capital Complex', 'নতুন রাজধানী কমপ্লেক্স', 135, 3303, 180],
     ['Haora River', 'হাওড়া নদী', -1464, -853, 160],
+    ['MBB Airport Approach', 'এমবিবি বিমানবন্দর', -4646, 6330, 320],
+    ['Agartala Railway Station', 'আগরতলা রেলওয়ে স্টেশন', -161, -3505, 220],
+    ['Ujjayanta Twin Lakes', 'উজ্জয়ন্ত দীঘি', -393, 650, 140],
   ],
 };
