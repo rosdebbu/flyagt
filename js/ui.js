@@ -785,6 +785,11 @@ export function ui(C) {
     mmCtx.closePath();
     mmCtx.fill();
     mmCtx.restore();
+    // Subtle North compass marker
+    mmCtx.fillStyle = 'rgba(255,255,255,0.65)';
+    mmCtx.font = '600 9px Inter, system-ui, sans-serif';
+    mmCtx.textAlign = 'center';
+    mmCtx.fillText('N', W * 0.5, 11);
   };
   const step = (dt) => {
     const now = performance.now();
