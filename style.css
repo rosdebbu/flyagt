@@ -590,10 +590,11 @@ dialog :focus-visible {
   #now {
     margin-left: 0;
   }
-  /* above the bird, clear of the controls whether they are there or not */
+  /* above the bird and clear of the header title on narrow phones */
   #hint {
     bottom: auto;
-    top: 128px;
+    top: 196px;
+    font-size: 14px;
   }
 }
 /* Little height, as on a small folding phone that is shut, half a screen, or a phone on its side: the bar is one line that slides under
@@ -739,12 +740,21 @@ dialog :focus-visible {
   display: none;
 }
 #bar {
-  padding: 4px 16px;
+  padding: 6px 18px;
+  gap: 0 24px;
   border-radius: 14px;
   background: rgba(12, 16, 24, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
   pointer-events: auto;
   text-shadow: none;
+}
+#day,
+#sky,
+#look {
+  gap: 14px;
+}
+#day {
+  margin-right: 10px;
 }
 /* stills and tests: the picture alone */
 .clean header,
