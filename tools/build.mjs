@@ -59,6 +59,10 @@ await pack(['worker.js', 'static.js', 'grow.js']);
 fs.writeFileSync(path.join(out, 'index.html'), dress(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), city));
 fs.copyFileSync(path.join(root, 'style.css'), path.join(out, 'style.css'));
 fs.copyFileSync(path.join(root, 'lib/three.module.min.js'), path.join(out, 'lib/three.module.min.js'));
+for (const extra of ['sw.js', 'manifest.webmanifest']) {
+  const src = path.join(root, extra);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(out, extra));
+}
 if (city.cover) {
   const near = path.join(path.dirname(cityFile), city.cover); // next to the city's own file, or in the repository
   fs.copyFileSync(fs.existsSync(near) ? near : path.join(root, city.cover), path.join(out, city.cover));
