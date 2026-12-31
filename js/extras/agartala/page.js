@@ -1,4 +1,4 @@
-// Agartala's 4 flagship 3D landmarks — all modeled in Sculta (.glb) and rendered natively in LM_VS/LM_FS
+// Agartala's 6 flagship 3D landmarks — all modeled in Sculta (.glb) and rendered natively in LM_VS/LM_FS
 // with real sun shadows, night warmth, fog, and tone-mapping (1 draw call per landmark).
 import { loadScultaGlb } from './glb.js';
 
@@ -10,6 +10,8 @@ export const mods = {
         loadScultaGlb('data/models/jagannath_bari.glb', { east: -570, north: 581, angle: 0.04 }),
         loadScultaGlb('data/models/kunjaban_palace.glb', { east: -24, north: 2733, angle: -0.03 }),
         loadScultaGlb('data/models/capital_complex.glb', { east: 135, north: 3303, angle: 0.0 }),
+        loadScultaGlb('data/models/haora_bridge.glb', { east: -1464, north: -853, angle: 0.08 }),
+        loadScultaGlb('data/models/mbb_airport.glb', { east: -4646, north: 6330, angle: -0.3 }),
       ]);
     },
   },
