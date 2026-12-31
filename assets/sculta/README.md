@@ -10,6 +10,8 @@ All flagship hero landmarks in `flyagt` are authored in **Sculta-Pipe** (`.scult
 | New Capital Complex | `capital_complex.sculta` | `data/models/capital_complex.glb` | `[135, 3303]` | 54.6 KB |
 | Haora River Bridge | `haora_bridge.sculta` | `data/models/haora_bridge.glb` | `[-1464, -853]` | 71.5 KB |
 | MBB Airport Terminal | `mbb_airport.sculta` | `data/models/mbb_airport.glb` | `[-4646, 6330]` | 38.4 KB |
+| Rabindra Satabarshiki Bhavan | `rabindra_bhavan.sculta` | `data/models/rabindra_bhavan.glb` | `[-420, 960]` | 30.4 KB |
+| Swami Vivekananda (Astabal) Stadium | `astabal_stadium.sculta` | `data/models/astabal_stadium.glb` | `[-675, 1242]` | 21.3 KB |
 
 ## Rebuild All Models
 ```powershell
