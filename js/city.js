@@ -111,6 +111,8 @@ export const CITY = {
     ['city-centre', 'City Centre & Paradise Chowmuhani', 'সিটি সেন্টার', -635, 300, 14, 340, 40, 20, 18.8, 'The bustling commercial heart of Agartala, glowing with shops after dusk.', 34],
     ['capital-complex', 'New Capital Complex', 'নতুন রাজধানী কমপ্লেক্স', 135, 3303, 16, 440, 155, 18, 10.0, 'Administrative hub housing the Tripura Legislative Assembly and State Secretariat.', 36],
     ['battala', 'Battala & Haora River', 'বটতলা ও হাওড়া নদী', -1322, -80, 12, 520, 210, 22, 17.6, 'Historic market hub near the banks of the Haora River.', 30],
+    ['haora-bridge', 'Haora River Bridge', 'হাওড়া সেতু', -1464, -853, 14, 240, 210, 16, 16.5, 'Steel bowstring arch bridge spanning the Haora River beside the boat channel.', 28],
+    ['mbb-airport', 'MBB Airport', 'এমবিবি বিমানবন্দর', -4646, 6330, 16, 360, 150, 18, 15.8, 'Maharaja Bir Bikram Airport integrated terminal and ATC tower serving Tripura.', 44],
     ['station', 'Agartala Railway Station', 'আগরতলা রেলওয়ে স্টেশন', -161, -3505, 12, 520, 30, 22, 9.5, 'Gateway terminal connecting Tripura to India’s broad-gauge network and the Akhaura link.', 30],
   ],
   tour: ['ujjayanta', 'jagannath', 'rabindra-kanan', 'astabal', 'city-centre', 'heritage-park', 'kunjaban', 'capital-complex', 'battala', 'station'],
