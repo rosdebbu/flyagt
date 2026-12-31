@@ -1,0 +1,19 @@
+name: Check Docs Links
+
+on:
+  push:
+    branches: [main]
+    paths: ['README.md', 'docs/**']
+  pull_request:
+    paths: ['README.md', 'docs/**']
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify local README links
+        run: node tools/check-links.mjs
