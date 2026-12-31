@@ -40,6 +40,7 @@ for (const f of files) {
 
 const models = [
   'data/models/ujjayanta_palace.glb',
+  'data/models/ujjayanta_gate.glb',
   'data/models/jagannath_bari.glb',
   'data/models/kunjaban_palace.glb',
   'data/models/capital_complex.glb',
