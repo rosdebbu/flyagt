@@ -2,7 +2,7 @@
 // Down as soon as a second of frames is clearly too slow, two or three rungs when it is bad. Up only after a long quiet stretch, one
 // rung at a time; a rung that turns out too slow is left alone for longer after every failure, so it never swings to and fro.
 const SLOW = 1000 / 55,
-  WINDOW = 1000, // milliseconds of frames looked at together
+  WINDOW = 650, // milliseconds of frames looked at together (responsive on tablets)
   STALL = 180; // longer than this is a hitch (loading, another program, a hidden tab), not the pace of the machine
 export class Governor {
   // rungs: how many there are. start: where to begin. apply(rung): puts it into effect
@@ -34,7 +34,7 @@ export class Governor {
     this.apply(this.level);
     this.quiet = 0;
     this.late = 0;
-    this.pause(700);
+    this.pause(450);
   }
   // one frame took ms
   frame(ms) {
