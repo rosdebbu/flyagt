@@ -109,7 +109,7 @@ export const CITY = {
     ['rabindra-kanan', 'Rabindra Kanan', 'রবীন্দ্র কানন', -473, 1029, 10, 320, 190, 20, 9.2, 'Historic green garden near Ujjayanta Palace named in honour of Rabindranath Tagore.', 26],
     ['rabindra-bhavan', 'Rabindra Bhavan', 'রবীন্দ্র শতবার্ষিকী ভবন', -420, 960, 12, 230, 165, 16, 16.0, 'Agartala’s premier cultural auditorium and convention hall near Rabindra Kanan.', 28],
     ['astabal', 'Vivekananda Maidan', 'বিবেকানন্দ ময়দান', -675, 1242, 10, 420, 120, 24, 17.4, 'Agartala’s central civic ground and stadium, known locally as Astabal Maidan.', 28],
-    ['city-centre', 'City Centre & Paradise Chowmuhani', 'সিটি সেন্টার', -635, 300, 14, 340, 40, 20, 18.8, 'The bustling commercial heart of Agartala, glowing with shops after dusk.', 34],
+    ['city-centre', 'City Centre', 'সিটি সেন্টার', -635, 300, 14, 340, 40, 20, 18.8, 'The bustling commercial heart of Agartala, glowing with shops after dusk.', 34],
     ['capital-complex', 'New Capital Complex', 'নতুন রাজধানী কমপ্লেক্স', 135, 3303, 16, 440, 155, 18, 10.0, 'Administrative hub housing the Tripura Legislative Assembly and State Secretariat.', 36],
     ['battala', 'Battala & Haora River', 'বটতলা ও হাওড়া নদী', -1322, -80, 12, 520, 210, 22, 17.6, 'Historic market hub near the banks of the Haora River.', 30],
     ['haora-bridge', 'Haora River Bridge', 'হাওড়া সেতু', -1464, -853, 14, 240, 210, 16, 16.5, 'Steel bowstring arch bridge spanning the Haora River beside the boat channel.', 28],
