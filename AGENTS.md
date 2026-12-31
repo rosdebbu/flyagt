@@ -11,10 +11,12 @@
 
 ## Commands
 
-- `npm start` — Serve the simulation locally on `http://localhost:8000`
+- `npm start` — Serve the simulation locally on `http://localhost:8000` (and LAN `0.0.0.0:8000`)
+- `npm run verify` — Run fast syntax checks across all core `flyagt` JS/MJS modules (`tools/verify-js.mjs`)
 - `npm run build` — Bundle static production site into `dist/`
 - `npm run check` — Headless Chromium desktop + mobile visual & error check
 - `.\.venv\Scripts\python.exe pipeline\lookup.py "<name>"` — Look up exact UTM-relative `[east, north]` coordinates in Agartala
+- `sculta eval --strict --scene --out data/models/<name>.glb assets/sculta/<name>.sculta` — Export Sculta hero landmark to `.glb`
 
 ## Non-Negotiable Rules
 
