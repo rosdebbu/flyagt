@@ -11,6 +11,7 @@
     "check": "node tools/check.mjs",
     "verify": "node tools/verify-js.mjs",
     "check:links": "node tools/check-links.mjs",
+    "ci": "node tools/verify-js.mjs && node tools/check-links.mjs",
     "check:windows": "bash tools/windows-shaders/run.sh",
     "format": "prettier --print-width 130 --single-quote --write \"js/**/*.js\" \"tools/**/*.mjs\""
   },
