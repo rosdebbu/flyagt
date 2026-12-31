@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agartala in 3D</title>
 <meta name="description" content="A live 3D flight simulation of Agartala, Tripura — real building footprints and heights, roads, the Haora River, Ujjayanta Palace, Jagannath Bari, animated traffic, birds, and live weather.">
+<meta name="theme-color" content="#0c1018">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="flyagt — Agartala in 3D">
+<meta property="og:description" content="Fly over 157,000+ real buildings, 489,000+ trees, custom Sculta 3D landmarks, Haora River boats, and live Open-Meteo weather in Agartala, Tripura.">
+<meta property="og:image" content="load.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="flyagt — Agartala in 3D">
+<meta name="twitter:description" content="Live 3D flight and city simulation of Agartala, Tripura in the browser.">
+<meta name="twitter:image" content="load.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -37,7 +47,8 @@
   <div id="bar">
     <button id="fly" type="button">Fly the auto</button>
     <button id="tour" type="button">Take the tour</button>
-    <button id="streetView" type="button" title="Drop to clear street-level view">Street</button>
+    <button id="streetView" type="button" title="Drop to clear street-level view (V)">Street</button>
+    <button id="orbitView" type="button" aria-pressed="false" title="Smoothly orbit the active landmark (O)">Orbit</button>
     <div id="day" role="group" aria-label="Time of day">
       <label id="clock" for="time"><output id="hm" for="time">17:30</output></label>
       <input id="time" type="range" min="0" max="24" step="0.05" value="17.5" aria-label="Time of day">
@@ -52,7 +63,7 @@
       <button id="liveSky" type="button" aria-pressed="false" title="Sync real-time Agartala weather & clock">Live</button>
     </div>
     <div id="look" role="group" aria-label="Picture and sound">
-      <button id="qual" type="button" aria-pressed="false" title="Toggle Smooth 60fps vs High detail">Smooth</button>
+      <button id="qual" type="button" aria-pressed="false" title="Cycle Smooth / Balanced / High quality (G)">Smooth</button>
       <button id="film" type="button" aria-pressed="false">Film look</button>
       <button id="snd" type="button" aria-pressed="false">Sound</button>
       <button id="lab" type="button" aria-pressed="true">Names</button>
@@ -77,7 +88,7 @@
   <p data-extras="bangkok">Elsewhere, facades and rooftop plant are generated, and so are the traffic, trains, boats, people, signs and weather everywhere. Across the old town, Siam, Dusit, Chatuchak and Ratchada the ground and roofs are a satellite photo. Around them, roof and ground texture is borrowed from that photo to match the real colours, and the far outskirts use a coarser satellite image. Where the photo was black and white, its colour was reconstructed.</p>
   <p data-extras="none" hidden>Facades and rooftop plant are generated, and so are the traffic, trains, boats, people, signs and weather. The ground is a satellite picture, sharper in the middle of the city than around it, and it is flat: hills are missing.</p>
   <h3>Keys</h3>
-  <p>F flies the tuk-tuk: wheels folded flat, jets under the tail. The mouse steers, Space or W fires the jets, S dives, E lands on a roof, the right button looks around, Esc comes back to the map. On the map, W A S D move, Q and E turn, + and − zoom. H hides everything on the picture and M turns the sound on or off. A gamepad works too.</p>
+  <p>F flies the auto: wheels folded flat, jets under the tail. The mouse steers, Space or W fires the jets, S dives, E lands on a roof, the right button looks around, Esc comes back to the map. On the map, W A S D move, Q and E turn, + and − zoom. V jumps to Street View, O orbits the active landmark, G cycles Smooth / Balanced / High quality, H hides the HUD, and M toggles sound. A gamepad works too.</p>
   <h3>Sources</h3>
   <ul id="sources">
     <li>Renderer: three.js (MIT), earcut (ISC)</li>
