@@ -37,8 +37,27 @@ for (const f of files) {
   }
 }
 
+const models = [
+  'data/models/ujjayanta_palace.glb',
+  'data/models/jagannath_bari.glb',
+  'data/models/kunjaban_palace.glb',
+  'data/models/capital_complex.glb',
+  'data/models/haora_bridge.glb',
+  'data/models/mbb_airport.glb',
+];
+
+for (const m of models) {
+  if (!fs.existsSync(path.resolve(m))) {
+    failed++;
+    console.error(`ERR (missing GLB): ${m}`);
+  } else {
+    const kb = (fs.statSync(path.resolve(m)).size / 1024).toFixed(1);
+    console.log(`OK GLB: ${m} (${kb} KB)`);
+  }
+}
+
 if (failed > 0) {
-  console.error(`\n${failed} file(s) failed syntax check.`);
+  console.error(`\n${failed} check(s) failed.`);
   process.exit(1);
 }
-console.log(`\nAll ${files.length} flyagt modules passed syntax check.`);
+console.log(`\nAll ${files.length} flyagt modules and ${models.length} Sculta GLB landmarks passed.`);
