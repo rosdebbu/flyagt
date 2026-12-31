@@ -2,6 +2,7 @@
 // so they receive real sun shadows, night warmth, fog, and tone-mapping in a single draw call per landmark.
 import * as THREE from 'three';
 import { scene, shadowScene, mat, shadowsDirty } from '../../engine.js';
+import { COMMON } from '../../glsl.js';
 import { LM_VS, LM_FS } from '../../lmshade.js';
 
 const COMP_TYPE = {
@@ -142,8 +143,8 @@ export async function loadScultaGlb(url, { east, north, angle = 0, y = 0 } = {})
   geo.setIndex(idxOut);
   geo.computeBoundingSphere();
 
-  sharedMat ??= mat(LM_VS, LM_FS);
-  sharedShadowMat ??= new THREE.MeshBasicMaterial();
+  sharedMat ??= mat(LM_VS, COMMON + LM_FS, {}, { side: 2 });
+  sharedShadowMat ??= new THREE.MeshBasicMaterial({ side: 2 });
 
   const mesh = new THREE.Mesh(geo, sharedMat);
   mesh.frustumCulled = false;
