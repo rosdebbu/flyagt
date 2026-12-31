@@ -726,6 +726,13 @@ export function ui(C) {
   const mm = $('minimap');
   const mmCtx = mm?.getContext?.('2d');
   const MM_HALF = 5200; // covers full 10x10 km Agartala grid
+  let mmRiver = [];
+  fetch('data/river.json')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((pts) => {
+      if (Array.isArray(pts)) mmRiver = pts;
+    })
+    .catch(() => {});
   const drawMiniMap = (pos, yaw) => {
     if (!mmCtx || !mm) return;
     const W = mm.width;
@@ -742,6 +749,19 @@ export function ui(C) {
     mmCtx.moveTo(0, H * 0.5);
     mmCtx.lineTo(W, H * 0.5);
     mmCtx.stroke();
+    // Real Haora River course across southern Agartala
+    if (mmRiver.length > 1) {
+      mmCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      mmCtx.lineWidth = 2.2;
+      mmCtx.beginPath();
+      mmRiver.forEach((pt, idx) => {
+        const rx = toX(pt[0]);
+        const ry = toY(pt[1]);
+        if (idx === 0) mmCtx.moveTo(rx, ry);
+        else mmCtx.lineTo(rx, ry);
+      });
+      mmCtx.stroke();
+    }
     // Landmark dots
     for (const s of SPOTS) {
       const active = cur && cur[0] === s[0];
