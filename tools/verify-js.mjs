@@ -16,6 +16,7 @@ const files = [
   'js/shade/water.js',
   'js/shade/road.js',
   'js/shade/tree.js',
+  'js/shade/sky.js',
   'js/extras/agartala/glb.js',
   'js/extras/agartala/page.js',
   'js/extras/agartala/ground.js',
