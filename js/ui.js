@@ -723,9 +723,52 @@ export function ui(C) {
     teleFrames = 0,
     lastCamX = 0,
     lastCamZ = 0;
+  const mm = $('minimap');
+  const mmCtx = mm?.getContext?.('2d');
+  const MM_HALF = 5200; // covers full 10x10 km Agartala grid
+  const drawMiniMap = (pos, yaw) => {
+    if (!mmCtx || !mm) return;
+    const W = mm.width;
+    const H = mm.height;
+    const toX = (e) => ((e + MM_HALF) / (MM_HALF * 2)) * W;
+    const toY = (n) => ((MM_HALF - n) / (MM_HALF * 2)) * H;
+    mmCtx.clearRect(0, 0, W, H);
+    // Subtle coordinate grid
+    mmCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+    mmCtx.lineWidth = 1;
+    mmCtx.beginPath();
+    mmCtx.moveTo(W * 0.5, 0);
+    mmCtx.lineTo(W * 0.5, H);
+    mmCtx.moveTo(0, H * 0.5);
+    mmCtx.lineTo(W, H * 0.5);
+    mmCtx.stroke();
+    // Landmark dots
+    for (const s of SPOTS) {
+      const active = cur && cur[0] === s[0];
+      mmCtx.fillStyle = active ? '#ff4f9d' : 'rgba(255,255,255,0.58)';
+      mmCtx.beginPath();
+      mmCtx.arc(toX(s[3]), toY(s[4]), active ? 3.5 : 2, 0, Math.PI * 2);
+      mmCtx.fill();
+    }
+    // Live camera position & heading arrow (note: three.js z = -north)
+    const px = Math.max(6, Math.min(W - 6, toX(pos.x)));
+    const py = Math.max(6, Math.min(H - 6, toY(-pos.z)));
+    mmCtx.save();
+    mmCtx.translate(px, py);
+    mmCtx.rotate(-(yaw || 0));
+    mmCtx.fillStyle = '#34d399';
+    mmCtx.beginPath();
+    mmCtx.moveTo(0, -6);
+    mmCtx.lineTo(4.2, 4.5);
+    mmCtx.lineTo(0, 2.2);
+    mmCtx.lineTo(-4.2, 4.5);
+    mmCtx.closePath();
+    mmCtx.fill();
+    mmCtx.restore();
+  };
   const step = (dt) => {
     const now = performance.now();
-    // Live telemetry HUD (throttled to 4x/sec for zero DOM overhead)
+    // Live telemetry HUD + mini-map (throttled to 4x/sec for zero frame overhead)
     teleAcc += dt;
     teleFrames++;
     if (teleAcc >= 0.25 && $('teleText')) {
@@ -739,6 +782,7 @@ export function ui(C) {
       lastCamX = pos.x;
       lastCamZ = pos.z;
       $('teleText').textContent = spd > 3 ? `${hdg} · ALT ${alt}m · ${spd} km/h · ${fps} FPS` : `${hdg} · ALT ${alt}m · ${fps} FPS`;
+      drawMiniMap(pos, C.yaw);
       teleAcc = 0;
       teleFrames = 0;
     }
