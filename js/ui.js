@@ -194,6 +194,14 @@ export function ui(C) {
     hint(`Orbiting ${target ? target[1] : CITY.name} (press O to stop).`, 3);
   };
   if ($('orbitView')) $('orbitView').onclick = toggleOrbit;
+  const resetView = () => {
+    endTour();
+    stopOrbit();
+    if (bird.flying?.()) bird.leave?.();
+    const s = SPOTS[0];
+    if (s) visit(s, 1.5, true);
+    hint(`Reset view to ${s ? s[1] : CITY.name}.`, 2.5);
+  };
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = e.target?.tagName;
@@ -202,6 +210,7 @@ export function ui(C) {
     if (k === 'v') goStreet();
     else if (k === 'o') toggleOrbit();
     else if (k === 'g') cycleQual();
+    else if (k === 'r' && e.shiftKey) resetView();
   });
   let film = lens?.current !== 'clean';
   if (lens?.preset)
