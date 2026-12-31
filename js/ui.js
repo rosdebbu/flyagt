@@ -126,40 +126,83 @@ export function ui(C) {
     b.click();
   });
 
-  // ---- film look, smooth/high quality, street view, sound, names, nothing at all ----
-  let smooth = coarse;
-  const applyQual = () => {
-    if (smooth) {
-      Object.assign(E.Q, { scale: 0.78, trees: 650, near: 1200, mid: 3000, load: 3400, taa: false, tier: 0 });
-    } else {
-      Object.assign(E.Q, { scale: 1.0, trees: 1800, near: 2500, mid: 6000, load: 7000, taa: !coarse, tier: 1 });
-    }
+  // ---- film look, 3-tier quality (Smooth/Balanced/High), street/orbit views, sound, names, nothing at all ----
+  const QUAL_TIERS = [
+    { name: 'Smooth', pressed: true, q: { scale: 0.78, trees: 650, near: 1200, mid: 3000, load: 3400, taa: false, tier: 0 }, msg: 'Smooth mode: tuned for maximum FPS & low latency.' },
+    { name: 'Balanced', pressed: false, q: { scale: 0.9, trees: 1150, near: 1750, mid: 4400, load: 5000, taa: false, tier: 1 }, msg: 'Balanced mode: crisp visuals with steady FPS.' },
+    { name: 'High', pressed: false, q: { scale: 1.0, trees: 1800, near: 2500, mid: 6000, load: 7000, taa: !coarse, tier: 1 }, msg: 'High detail mode: extended skyline & tree draw distance.' },
+  ];
+  let qualIdx = coarse ? 0 : 2;
+  const applyQual = (announce = false) => {
+    const tier = QUAL_TIERS[qualIdx];
+    Object.assign(E.Q, tier.q);
     E.resize(innerWidth, innerHeight);
     if ($('qual')) {
-      $('qual').setAttribute('aria-pressed', String(smooth));
-      $('qual').textContent = smooth ? 'Smooth' : 'High';
+      $('qual').setAttribute('aria-pressed', String(tier.pressed));
+      $('qual').textContent = tier.name;
     }
+    if (announce) hint(tier.msg, 3);
+  };
+  const cycleQual = () => {
+    qualIdx = (qualIdx + 1) % QUAL_TIERS.length;
+    applyQual(true);
   };
   if ($('qual')) {
-    $('qual').setAttribute('aria-pressed', String(smooth));
-    $('qual').textContent = smooth ? 'Smooth' : 'High';
-    $('qual').onclick = () => {
-      smooth = !smooth;
-      applyQual();
-      hint(smooth ? 'Smooth mode: tuned for maximum FPS & low latency.' : 'High detail mode: extended skyline & tree draw distance.', 3);
-    };
+    $('qual').setAttribute('aria-pressed', String(QUAL_TIERS[qualIdx].pressed));
+    $('qual').textContent = QUAL_TIERS[qualIdx].name;
+    $('qual').onclick = cycleQual;
   }
-  if ($('streetView')) {
-    $('streetView').onclick = () => {
-      if (bird.flying?.()) bird.leave?.();
-      const target = cur || SPOTS[0];
-      if (!target) return;
+  const goStreet = () => {
+    if (bird.flying?.()) bird.leave?.();
+    const target = cur || SPOTS[0];
+    if (!target) return;
+    endTour();
+    stopOrbit();
+    mark(target);
+    say(target[1], target[2], target[10]);
+    C.fly({ x: target[3], z: -target[4], y: 12, d: 88, yaw: target[7] * R, pit: 11 * R }, 1.6);
+    hint(`Street-level close-up: ${target[1]}`, 3);
+  };
+  if ($('streetView')) $('streetView').onclick = goStreet;
+  let orbiting = false;
+  const stopOrbit = () => {
+    if (!orbiting) return;
+    orbiting = false;
+    C.tour = null;
+    if ($('orbitView')) $('orbitView').setAttribute('aria-pressed', 'false');
+  };
+  const toggleOrbit = () => {
+    if (orbiting) {
+      stopOrbit();
+      hint('Orbit paused.', 2);
+      return;
+    }
+    if (bird.flying?.()) bird.leave?.();
+    endTour();
+    const target = cur || SPOTS[0];
+    if (target) {
       mark(target);
       say(target[1], target[2], target[10]);
-      C.fly({ x: target[3], z: -target[4], y: 12, d: 88, yaw: target[7] * R, pit: 11 * R }, 1.6);
-      hint(`Street-level close-up: ${target[1]}`, 3);
+      C.go(view(target), 1.4);
+    }
+    orbiting = true;
+    if ($('orbitView')) $('orbitView').setAttribute('aria-pressed', 'true');
+    C.tour = (dt) => {
+      C.g.yaw += dt * 0.14;
+      C.set(C.g);
     };
-  }
+    hint(`Orbiting ${target ? target[1] : CITY.name} (press O to stop).`, 3);
+  };
+  if ($('orbitView')) $('orbitView').onclick = toggleOrbit;
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+    const k = e.key.toLowerCase();
+    if (k === 'v') goStreet();
+    else if (k === 'o') toggleOrbit();
+    else if (k === 'g') cycleQual();
+  });
   let film = lens?.current !== 'clean';
   if (lens?.preset)
     $('film').onclick = () => {
@@ -681,9 +724,12 @@ export function ui(C) {
       const pos = E.camera.position;
       const alt = Math.max(0, Math.round(pos.y));
       const spd = Math.round((Math.hypot(pos.x - lastCamX, pos.z - lastCamZ) / teleAcc) * 3.6);
+      const deg = (Math.round((((C.yaw ?? 0) * 180) / Math.PI) % 360) + 360) % 360;
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+      const hdg = dirs[Math.round(deg / 45) % 8];
       lastCamX = pos.x;
       lastCamZ = pos.z;
-      $('teleText').textContent = spd > 3 ? `ALT ${alt}m · ${spd} km/h · ${fps} FPS` : `ALT ${alt}m · ${fps} FPS`;
+      $('teleText').textContent = spd > 3 ? `${hdg} · ALT ${alt}m · ${spd} km/h · ${fps} FPS` : `${hdg} · ALT ${alt}m · ${fps} FPS`;
       teleAcc = 0;
       teleFrames = 0;
     }
