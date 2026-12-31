@@ -44,6 +44,8 @@ const models = [
   'data/models/capital_complex.glb',
   'data/models/haora_bridge.glb',
   'data/models/mbb_airport.glb',
+  'data/models/rabindra_bhavan.glb',
+  'data/models/astabal_stadium.glb',
 ];
 
 for (const m of models) {
