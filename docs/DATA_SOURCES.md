@@ -8,7 +8,7 @@
 - **Trees:** `489,446` individual trees (median height `7.9 m`)
 - **Water:** `380` shapes (`1.3 km²`) + Haora River course (`data/river.json`)
 - **Satellite Imagery:** `0.0%` cloud, `100.0%` coverage Sentinel-2 (`4096 × 4096` + `1750 × 1750`, natural mean `RGB [73, 73, 68]`)
-- **Sculta Landmarks:** `9` custom watertight `.glb` models (`WT=ok NM=0 B=0`)
+- **Sculta Landmarks:** `10` custom watertight `.glb` models (`WT=ok NM=0 B=0`)
 
 ## Licences & Required Attribution
 | Layer | Source | Licence |
