@@ -107,6 +107,7 @@ export const CITY = {
     ['kunjaban', 'Kunjaban Palace', 'কুঞ্জবন প্রাসাদ', -24, 2733, 14, 260, 160, 15, 8.5, 'Built in 1917 by Maharaja Birendra Kishore Manikya; today the Governor’s residence.', 32],
     ['heritage-park', 'Heritage Park', 'হেরিটেজ পার্ক', 41, 2296, 10, 380, 130, 22, 16.2, 'Lush landscaped park showcasing Tripura’s miniature monuments and native flora.', 26],
     ['rabindra-kanan', 'Rabindra Kanan', 'রবীন্দ্র কানন', -473, 1029, 10, 320, 190, 20, 9.2, 'Historic green garden near Ujjayanta Palace named in honour of Rabindranath Tagore.', 26],
+    ['rabindra-bhavan', 'Rabindra Bhavan', 'রবীন্দ্র শতবার্ষিকী ভবন', -420, 960, 12, 230, 165, 16, 16.0, 'Agartala’s premier cultural auditorium and convention hall near Rabindra Kanan.', 28],
     ['astabal', 'Vivekananda Maidan', 'বিবেকানন্দ ময়দান', -675, 1242, 10, 420, 120, 24, 17.4, 'Agartala’s central civic ground and stadium, known locally as Astabal Maidan.', 28],
     ['city-centre', 'City Centre & Paradise Chowmuhani', 'সিটি সেন্টার', -635, 300, 14, 340, 40, 20, 18.8, 'The bustling commercial heart of Agartala, glowing with shops after dusk.', 34],
     ['capital-complex', 'New Capital Complex', 'নতুন রাজধানী কমপ্লেক্স', 135, 3303, 16, 440, 155, 18, 10.0, 'Administrative hub housing the Tripura Legislative Assembly and State Secretariat.', 36],
