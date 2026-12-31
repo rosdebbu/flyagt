@@ -3,6 +3,7 @@
 // Each plot is [west, south, east, north] in metres from origin [325500, 2636500].
 const PLOTS = [
   [-455, 748, -325, 815],     // Ujjayanta Palace main footprint
+  [-408, 608, -378, 622],     // Ujjayanta Palace Royal Gate
   [-586, 566, -554, 596],     // Jagannath Bari compound
   [-50, 2712, 6, 2754],       // Kunjaban Palace
   [92, 3282, 178, 3324],      // New Capital Complex Assembly hall
