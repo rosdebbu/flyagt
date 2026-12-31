@@ -116,6 +116,9 @@ async function boot() {
     laid = true;
   });
   if (still) await soiled;
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
   const w = new Worker(new URL('js/static.js', document.baseURI), { type: 'module', name: 'static' });
   let got = 0,
     due = 6; // answers; after the last one the worker is let go with the maps it has read
