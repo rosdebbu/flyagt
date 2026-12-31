@@ -10,6 +10,7 @@ const PLOTS = [
   [-4720, 6295, -4560, 6370], // MBB Airport integrated terminal
   [-456, 932, -384, 990],     // Rabindra Satabarshiki Bhavan
   [-746, 1192, -616, 1292],   // Swami Vivekananda Maidan (Astabal) Stadium
+  [26, 2286, 56, 2306],       // Heritage Park Entrance Gate
 ];
 
 export const cleared = (x, y) => PLOTS.some(([w, s, e, n]) => x > w && x < e && y > s && y < n);
