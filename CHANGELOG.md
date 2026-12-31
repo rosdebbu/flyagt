@@ -3,7 +3,8 @@
 All notable changes to **flyagt** (Fly Around Agartala in 3D) are documented in this file.
 
 ## [2026-12-31] — Year-End Polish & Smoothness Release
-- **9 Sculta 3D Landmarks Total:** Added **Heritage Park Entrance Gate** (`25.7 KB`), **Rabindra Satabarshiki Bhavan** (`30.4 KB`), **Astabal Stadium** (`21.3 KB`), **Haora River Bridge** (`71.5 KB`), and **MBB Airport Terminal** (`38.4 KB`).
+- **10 Sculta 3D Landmarks Total:** Added **Ujjayanta Palace Royal Gate**, **Heritage Park Entrance Gate**, **Rabindra Satabarshiki Bhavan**, **Astabal Stadium**, **Haora River Bridge**, and **MBB Airport Terminal**.
+- **Live Mini-Map Radar:** Added zero-blur corner radar with the real **Haora River** curve, North marker, landmark dots, and live heading arrow.
 - **Offline PWA & Deploy Configs:** Added Service Worker (`sw.js`, `flyagt-v2`), `manifest.webmanifest`, `vercel.json`, and `netlify.toml`.
 - **Docs & CI:** Added `docs/ARCHITECTURE.md`, `CONTROLS.md`, `DATA_SOURCES.md`, `DEPLOYMENT.md`, `PERFORMANCE.md`, `ROADMAP.md`, `FAQ.md`, `CITATION.cff`, `tools/check-links.mjs`, and GitHub Actions workflows.
 - **Showcase README & Architecture Docs:** Redesigned `README.md` with hero render, badges, landmark gallery, and added `docs/ARCHITECTURE.md`.
