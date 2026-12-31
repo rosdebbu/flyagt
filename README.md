@@ -14,7 +14,7 @@
 
 Real building footprints and satellite-measured heights across a **10 × 10 km** map of **Agartala, Tripura, India** (`23.8315° N, 91.2868° E`) — powered by Three.js, Web Workers, 16 custom GLSL shaders, **Sculta** watertight 3D landmarks, and real-time **Open-Meteo** weather.
 
-[Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](docs/CONTROLS.md) · [Architecture](docs/ARCHITECTURE.md) · [Data Sources](docs/DATA_SOURCES.md) · [Deploy](docs/DEPLOYMENT.md) · [Changelog](CHANGELOG.md)
+[Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](docs/CONTROLS.md) · [Architecture](docs/ARCHITECTURE.md) · [Performance](docs/PERFORMANCE.md) · [Roadmap](docs/ROADMAP.md) · [FAQ](docs/FAQ.md)
 
 </div>
 
@@ -51,6 +51,7 @@ Flagship Agartala monuments are authored in **Sculta-Pipe** (`.sculta`), verifie
 | **MBB Airport Terminal & ATC** | `[-4646, 6330]` | 38.4 KB | [4-view](assets/sculta/mbb_airport_quad.png) |
 | **Rabindra Satabarshiki Bhavan** | `[-420, 960]` | 30.4 KB | [4-view](assets/sculta/rabindra_bhavan_quad.png) |
 | **Astabal (Vivekananda) Stadium** | `[-675, 1242]` | 21.3 KB | [4-view](assets/sculta/astabal_stadium_quad.png) |
+| **Heritage Park Entrance Gate** | `[41, 2296]` | 25.7 KB | [4-view](assets/sculta/heritage_gate_quad.png) |
 
 ---
 
@@ -70,7 +71,8 @@ Open:
 
 ### Verify & Build
 ```bash
-npm run verify   # Syntax-check all 15 core JS/MJS modules + verify all 8 Sculta GLB landmarks
+npm run verify       # Syntax-check all 15 core JS/MJS modules + verify all 9 Sculta GLB landmarks
+npm run check:links  # Validate all local markdown links in README.md
 npm run build    # Bundle static production site into dist/
 ```
 
