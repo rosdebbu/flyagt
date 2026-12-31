@@ -10,9 +10,14 @@
 ![Sculta](https://img.shields.io/badge/Sculta-0.5.1%20GLB-d9136e)
 ![License](https://img.shields.io/badge/code%20license-MIT-blue)
 
-![Agartala Ujjayanta Palace 3D Hero Render](load.jpg)
+![Live 3D Agartala Simulation — Desktop View](docs/agartala-desktop.jpg)
 
 Real building footprints and satellite-measured heights across a **10 × 10 km** map of **Agartala, Tripura, India** (`23.8315° N, 91.2868° E`) — powered by Three.js, Web Workers, 16 custom GLSL shaders, **Sculta** watertight 3D landmarks, and real-time **Open-Meteo** weather.
+
+<details>
+<summary>📱 View Mobile / Tablet Screenshot (78 FPS, 4s load)</summary>
+<p align="center"><img src="docs/agartala-phone.jpg" alt="Live 3D Agartala Simulation — Mobile View" width="320" /></p>
+</details>
 
 [Quick Start](#quick-start) · [Landmarks](#sculta-3d-landmarks) · [Controls](docs/CONTROLS.md) · [Architecture](docs/ARCHITECTURE.md) · [Performance](docs/PERFORMANCE.md) · [Roadmap](docs/ROADMAP.md) · [FAQ](docs/FAQ.md)
 
