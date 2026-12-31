@@ -3,7 +3,8 @@
 All notable changes to **flyagt** (Fly Around Agartala in 3D) are documented in this file.
 
 ## [2026-12-31] — Year-End Polish & Smoothness Release
-- **2 New Sculta 3D Landmarks:** Modeled **Haora River Bridge** (steel bowstring arch) and **MBB Airport Terminal** (wave canopy + ATC tower) as watertight `.glb`s (`WT=ok NM=0 B=0`).
+- **8 Sculta 3D Landmarks Total:** Added **Rabindra Satabarshiki Bhavan** (`30.4 KB`) and **Astabal (Vivekananda Maidan) Stadium** (`21.3 KB`) alongside **Haora River Bridge** (`71.5 KB`) and **MBB Airport Terminal** (`38.4 KB`).
+- **Showcase README & Architecture Docs:** Redesigned `README.md` with hero render, badges, landmark gallery, and added `docs/ARCHITECTURE.md`.
 - **GitHub Actions CI & Templates:** Added `.github/workflows/verify.yml`, bug report and landmark request issue templates, `.editorconfig`, and `tools/build-sculta.ps1`.
 - **Reset Camera Shortcut:** Added **`Shift+R`** to smoothly return to Ujjayanta Palace.
 - **3-Tier Quality Presets:** Upgraded the quality button to cycle **Smooth / Balanced / High** (`G` hotkey).
