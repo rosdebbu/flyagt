@@ -44,6 +44,7 @@ Flagship Agartala monuments are authored in **Sculta-Pipe** (`.sculta`), verifie
 | Landmark | Coords `[east, north]` | GLB Size | Preview |
 | --- | :---: | :---: | :---: |
 | **Ujjayanta Palace** (1901) | `[-393, 785]` | 150.6 KB | [4-view](assets/sculta/ujjayanta_palace_quad.png) |
+| **Ujjayanta Palace Royal Gate** | `[-393, 615]` | 32.3 KB | [4-view](assets/sculta/ujjayanta_gate_quad.png) |
 | **Jagannath Bari Temple** | `[-570, 581]` | 63.3 KB | [4-view](assets/sculta/jagannath_bari_quad.png) |
 | **Kunjaban Palace** (Raj Bhavan) | `[-24, 2733]` | 86.6 KB | [4-view](assets/sculta/kunjaban_palace_quad.png) |
 | **New Capital Complex** (Assembly) | `[135, 3303]` | 54.6 KB | [4-view](assets/sculta/capital_complex_quad.png) |
@@ -71,8 +72,7 @@ Open:
 
 ### Verify & Build
 ```bash
-npm run verify       # Syntax-check all 15 core JS/MJS modules + verify all 9 Sculta GLB landmarks
-npm run check:links  # Validate all local markdown links in README.md
+npm run ci           # Run full JS/MJS, all 10 Sculta GLB landmarks, and README link checks
 npm run build    # Bundle static production site into dist/
 ```
 
