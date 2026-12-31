@@ -38,6 +38,7 @@ async function boot() {
       photo: 1024,
       wide: 8000,
       scale: 0.85,
+      jobs: 1,
       out: Math.min(devicePixelRatio || 1, 1.5),
     });
   } else {
@@ -47,6 +48,7 @@ async function boot() {
       near: 2200,
       mid: 5500,
       load: 6500,
+      jobs: 2,
       tier: 1,
     });
   }
