@@ -10,10 +10,12 @@ A live, interactive 3D flight and living city simulation of **Agartala, Tripura,
   - **489,446** individual trees from Meta / WRI canopy height data
   - **380** water bodies (Haora River, Ujjayanta twin lakes, ponds)
   - **0% cloud** Copernicus Sentinel-2 ground and roof imagery
-- **Custom 3D Agartala Landmarks (`js/extras/agartala/`):**
+- **Custom 3D Agartala Landmarks (`js/extras/agartala/` — 6 Sculta `.glb` models):**
   - **Ujjayanta Palace** (white 3-domed Mughal-European palace, colonnades, Mughal garden)
   - **Jagannath Bari** (terracotta orange-red octagonal shikhara spires)
   - **Kunjaban Palace** (Raj Bhavan) & **New Capital Complex**
+  - **Haora River Bridge** (steel bowstring arch bridge spanning the boat channel)
+  - **MBB Airport Terminal** (wave canopy, aerobridges, and ATC tower)
 - **Living City Simulations:**
   - Left-hand drive road traffic, local green/yellow autos & blue e-rickshaws, motorbikes, pedestrians, birds, and **MBB Airport** airliner approaches
   - Custom **Agartala Flying Auto** (`TR 01 AG` / `আগরতলা · ত্রিপুরা`)
