@@ -18,8 +18,9 @@
 - **Foliage (`tree.js`):** Instanced multi-LOD trees with backlit subsurface scattering (SSS) and canopy Fresnel rim.
 
 ## 4. Sculta 3D Landmarks (`assets/sculta/` → `data/models/*.glb`)
-- 8 flagship Agartala monuments authored in `Sculta-Pipe` (`.sculta`), validated watertight (`WT=ok NM=0 B=0`), and loaded in **1 draw call per landmark** via the zero-dependency native-shader loader `js/extras/agartala/glb.js`.
+- 9 flagship Agartala monuments authored in `Sculta-Pipe` (`.sculta`), validated watertight (`WT=ok NM=0 B=0`), and loaded in **1 draw call per landmark** via the zero-dependency native-shader loader `js/extras/agartala/glb.js`.
 - Corresponding building footprints are cleared in `js/extras/agartala/ground.js`.
+- Offline repeat loads are accelerated by the Service Worker (`sw.js`, cache `flyagt-v2`).
 
 ## 5. Living Simulations (`js/traffic/`, `js/mod/`, `js/bird/`)
 - Left-hand drive traffic AI with local Agartala auto/e-rickshaw palette, pedestrians, birds, MBB Airport approach airliners, Haora River boats (`data/river.json`), live **Open-Meteo** weather sync (`weather.js`), and the flying **Agartala Auto (`TR 01 AG`)**.
