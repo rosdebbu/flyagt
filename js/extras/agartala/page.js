@@ -14,6 +14,7 @@ export const mods = {
         loadScultaGlb('data/models/mbb_airport.glb', { east: -4646, north: 6330, angle: -0.3 }),
         loadScultaGlb('data/models/rabindra_bhavan.glb', { east: -420, north: 960, angle: 0.02 }),
         loadScultaGlb('data/models/astabal_stadium.glb', { east: -675, north: 1242, angle: 0.0 }),
+        loadScultaGlb('data/models/heritage_gate.glb', { east: 41, north: 2296, angle: 0.05 }),
       ]);
     },
   },
